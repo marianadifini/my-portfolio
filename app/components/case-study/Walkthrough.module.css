@@ -1,0 +1,64 @@
+.root { margin: 0; }
+
+/* The stage breaks out of the text column a little (1288 next to 1152 in Figma). */
+.viewport {
+  position: relative;
+  overflow: hidden;
+  width: min(1288px, 100vw - 2 * var(--space-24, 24px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+  aspect-ratio: var(--ratio);
+  background: #eef1f6;
+  border-radius: var(--radius-md, 20px);
+  container-type: size;
+}
+.stage { position: absolute; inset: 0; }
+
+.screen {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0s 500ms; /* the old screen waits underneath, so the fade never flashes */
+}
+.screen[data-active="true"] { opacity: 1; z-index: 1; transition: opacity 500ms ease-in-out; }
+
+/* Square (friction) becomes round (flow) every time it lands on something. */
+.ring {
+  position: absolute; z-index: 2;
+  border: max(2px, 0.23cqw) solid var(--color-accent, #ff4d1c);
+  border-radius: 10px;
+  transition: left 700ms ease-in-out, top 700ms ease-in-out, width 700ms ease-in-out, height 700ms ease-in-out;
+}
+.ring[data-beat="0"] { animation: soften-a 900ms ease-in-out both; }
+.ring[data-beat="1"] { animation: soften-b 900ms ease-in-out both; }
+@keyframes soften-a { 0%, 45% { border-radius: 0; } 100% { border-radius: 10px; } }
+@keyframes soften-b { 0%, 45% { border-radius: 0; } 100% { border-radius: 10px; } }
+
+.cursor {
+  position: absolute; z-index: 3;
+  width: 2.33%;
+  height: auto;
+  transform: translate(-10%, -8%); /* the tip, not the box, sits on the point */
+  transition: left 700ms ease-in-out, top 700ms ease-in-out;
+}
+
+/* On a phone the full editor would be unreadable, so the camera zooms in and follows the focus. */
+@media (max-width: 700px) {
+  .viewport { aspect-ratio: 4 / 5; }
+  .stage {
+    --h: 100cqh;
+    --sw: calc(var(--h) * var(--ratio));
+    inset: 0 auto auto 0;
+    width: var(--sw); height: var(--h);
+    transform: translateX(clamp(100cqw - var(--sw), 50cqw - var(--sw) * var(--fx), 0px));
+    transition: transform 700ms ease-in-out;
+  }
+  .cursor { width: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .ring, .cursor, .stage { transition: none; }
+  .ring[data-beat] { animation: none; }
+}
