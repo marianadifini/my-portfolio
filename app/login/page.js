@@ -1,4 +1,5 @@
 import LoginForm from "./LoginForm";
+import { BrandMark } from "../components/ui";
 
 export const metadata = {
   title: "Enter password — Mariana Difini",
@@ -10,22 +11,20 @@ export default async function LoginPage({ searchParams }) {
   const from = typeof params.from === "string" ? params.from : "/";
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-white">
-      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-6 py-16 sm:px-10">
+    <div className="min-h-screen bg-bg text-text">
+      <main className="page-shell flex min-h-screen w-full max-w-md flex-col justify-center py-16">
         <div className="space-y-10">
           <div className="space-y-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/45">
+            <p className="label flex items-center gap-3">
+              <BrandMark />
               ( Private )
             </p>
-            <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+            <h1 className="display-l text-[clamp(32px,6vw,56px)]">
               This portfolio is password-protected
             </h1>
-            <p className="text-sm leading-relaxed text-white/60">
-              Enter the password to continue. If you don't have it, reach out at{" "}
-              <a
-                href="mailto:marianadifini@gmail.com"
-                className="text-white/90 underline decoration-white/30 underline-offset-4 transition hover:decoration-white"
-              >
+            <p className="body-m text-text-secondary">
+              Enter the password to continue. If you don&apos;t have it, reach out at{" "}
+              <a href="mailto:marianadifini@gmail.com" className="text-link">
                 marianadifini@gmail.com
               </a>
               .

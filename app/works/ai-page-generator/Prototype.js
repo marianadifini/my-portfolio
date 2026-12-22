@@ -1701,10 +1701,8 @@ function AiConversationScreen({
 function ReviewScreen({ intent, benefitStyle, addedTestimonial, onRevise }) {
   const [active, setActive] = useState(0);
   const reviewBlocks = deriveBlocks(intent, benefitStyle, addedTestimonial);
-
-  useEffect(() => {
-    if (active >= reviewBlocks.length) setActive(0);
-  }, [reviewBlocks.length, active]);
+  const safeActive =
+    reviewBlocks.length === 0 ? 0 : Math.min(active, reviewBlocks.length - 1);
   const benefits = [
     { emoji: "⚡", label: "60-second setup", body: "From a blank screen to a sent invoice in under a minute." },
     { emoji: "✓", label: "100% compliant", body: "VAT, numbering and legal mentions handled automatically." },
@@ -2343,7 +2341,7 @@ function ReviewScreen({ intent, benefitStyle, addedTestimonial, onRevise }) {
           <div className="flex-1 overflow-y-auto overscroll-contain p-3">
             <ul className="space-y-1">
               {reviewBlocks.map((b, i) => {
-                const isActive = active === i;
+                const isActive = safeActive === i;
                 return (
                   <li key={b}>
                     <button
