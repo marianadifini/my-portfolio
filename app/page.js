@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import HomeHeader from "./components/HomeHeader";
 
 const projects = [
   {
@@ -275,46 +276,10 @@ export default function Home() {
     <div className="min-h-screen">
       <CustomCursor />
 
-      {/* STICKY WRAPPER — hero stays pinned while projects slide up over it */}
       <div className="relative">
-        {/* SECTION 1 — HERO (light, sticky) */}
-        <section className="sticky top-0 h-screen overflow-hidden bg-white text-[#0a0a0b]">
-          <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-6 pb-16 pt-10 sm:px-10 md:px-16 md:pb-20 md:pt-14">
-            <motion.header
-              className="flex items-center justify-between text-sm uppercase tracking-[0.24em] text-black/60"
-              {...heroIn}
-            >
-              <span className="text-black/80">Mariana Difini</span>
-              <nav className="flex items-center gap-7">
-                <a className="transition hover:text-black" href="#works">
-                  Works
-                </a>
-                <a className="transition hover:text-black" href="#info">
-                  Info
-                </a>
-              </nav>
-            </motion.header>
+        <HomeHeader />
 
-            <motion.div className="flex flex-1 flex-col justify-center pt-16 md:pt-24" {...heroIn}>
-              <h1 className="w-full whitespace-nowrap text-[clamp(2.25rem,11vw,8.9rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em]">
-                Mariana Difini
-              </h1>
-              <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-black/60 md:text-base">
-                Senior Product Designer · UX/UI
-              </p>
-              <p className="mt-10 max-w-3xl text-lg leading-relaxed text-black/75 md:text-xl">
-                Self-taught, deeply curious, and focused on building thoughtful, scalable Fintech and
-                SaaS products. 6+ years designing B2B experiences — from discovery and friction mapping
-                through QA.
-              </p>
-              <p className="mt-10 w-fit rounded-full border border-black/15 bg-black/[0.03] px-3 py-1 text-xs uppercase tracking-[0.12em] text-black/55">
-                Vibe coded with Next.js &amp; Cursor
-              </p>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* SECTION 2 — PROJECTS (dark) — slides up over the sticky hero */}
+        {/* SECTION 2 — PROJECTS */}
         <section className="relative z-10 bg-[#0a0a0b] text-white">
           <div className="mx-auto w-full max-w-7xl px-6 py-20 sm:px-10 md:px-16 md:py-28">
           <motion.section id="works" className="space-y-10" {...fadeUp}>
