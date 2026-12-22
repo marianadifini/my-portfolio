@@ -74,12 +74,3 @@ export function SectionLabel({ children }) {
     </div>
   );
 }
-
-export function MetaItem({ label, value }) {
-  return (
-    <div>
-      <dt className="label">{label}</dt>
-      <dd className="label-strong">{value}</dd>
-    </div>
-  );
-}
