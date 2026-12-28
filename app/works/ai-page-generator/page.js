@@ -1,33 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import Prototype from "./Prototype";
-
-const ease = [0.22, 1, 0.36, 1];
-
-const fadeUp = {
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.18 },
-  transition: { duration: 0.75, ease },
-};
-
-const sectionStagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.11, delayChildren: 0.07 },
-  },
-};
-
-const itemReveal = {
-  hidden: { opacity: 0, y: 36 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease },
-  },
-};
+import {
+  CaseStudyFooterNav,
+  CaseStudyFrame,
+  CaseStudyHero,
+  CaseStudyIntro,
+  CaseStudySection,
+} from "../../components/CaseStudyChrome";
+import { SectionLabel, Tag } from "../../components/ui";
+import { fadeUp, itemReveal, sectionStagger } from "../../components/motion";
 
 const deliverables = [
   "UX Research",
@@ -205,56 +188,28 @@ const reflections = [
   },
 ];
 
-function SectionTitle({ children }) {
-  return (
-    <h2 className="text-sm font-semibold uppercase tracking-[0.28em] text-white/55 md:text-base">
-      {children}
-    </h2>
-  );
-}
-
 function PullQuote({ quote, attribution }) {
   return (
-    <motion.figure
-      className="mx-auto w-full rounded-2xl border border-white/[0.08] bg-white/[0.02] p-8 md:p-12"
-      {...fadeUp}
-    >
-      <blockquote className="text-xl font-medium leading-[1.35] tracking-[-0.01em] text-white/92 md:text-2xl lg:text-[1.75rem]">
-        &ldquo;{quote}&rdquo;
-      </blockquote>
-      {attribution ? (
-        <figcaption className="mt-6 text-[10px] uppercase tracking-[0.22em] text-white/50 md:text-xs">
-          {attribution}
-        </figcaption>
-      ) : null}
+    <motion.figure className="mx-auto w-full border border-border bg-bg-subtle p-8 md:p-12" {...fadeUp}>
+      <blockquote className="heading-m">&ldquo;{quote}&rdquo;</blockquote>
+      {attribution ? <figcaption className="label mt-6">{attribution}</figcaption> : null}
     </motion.figure>
   );
 }
 
 function FailureModeCard({ title, rows }) {
   return (
-    <motion.article
-      variants={itemReveal}
-      className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#080809] p-8 md:p-9"
-    >
-      <h3 className="mb-6 text-lg font-bold tracking-tight text-white md:text-xl">
-        {title}
-      </h3>
+    <motion.article variants={itemReveal} className="surface-card">
+      <h3 className="heading-m mb-6">{title}</h3>
       <ul className="space-y-6">
         {rows.map((row) => (
-          <li key={row.title} className="flex gap-4 border-t border-white/[0.06] pt-6 first:border-t-0 first:pt-0">
-            <span className="pt-0.5 text-white/45">→</span>
+          <li key={row.title} className="flex gap-4 border-t border-border pt-6 first:border-t-0 first:pt-0">
+            <span className="pt-0.5 text-text-secondary">→</span>
             <div className="space-y-2">
-              <p className="text-sm font-semibold tracking-tight text-white md:text-[0.9375rem]">
-                {row.title}
-              </p>
-              <p className="text-sm leading-relaxed text-white/60 md:text-[0.9375rem]">
-                {row.problem}
-              </p>
-              <p className="text-sm leading-relaxed text-white/75 md:text-[0.9375rem]">
-                <span className="font-semibold uppercase tracking-[0.18em] text-white/45 text-[10px] mr-2">
-                  Fix
-                </span>
+              <p className="label-strong">{row.title}</p>
+              <p className="body-m text-text-secondary">{row.problem}</p>
+              <p className="body-m">
+                <span className="label mr-2">Fix</span>
                 {row.fix}
               </p>
             </div>
@@ -267,314 +222,144 @@ function FailureModeCard({ title, rows }) {
 
 export default function AiPageGeneratorCaseStudy() {
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-white">
-      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-8 text-sm uppercase tracking-[0.24em] text-white/70 sm:px-10 md:px-16">
-        <Link href="/" className="transition hover:text-white">
-          Mariana Difini
-        </Link>
-        <nav className="flex items-center gap-7">
-          <Link href="/#works" className="transition hover:text-white">
-            Works
-          </Link>
-          <Link href="/#info" className="transition hover:text-white">
-            Info
-          </Link>
-        </nav>
-      </header>
+    <CaseStudyFrame>
+      <CaseStudyHero
+        kicker="AI · Product Design · CMS · 2026"
+        title="AI Page Creator"
+        client="Qonto"
+        serifWord="Creator"
+      />
 
-      <main>
-        {/* HERO */}
-        <motion.section
-          className="border-b border-white/[0.06] px-6 pb-20 pt-4 sm:px-10 md:px-16 md:pb-28 md:pt-6"
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease }}
-        >
-          <div className="mx-auto max-w-7xl space-y-8 md:space-y-10">
-            <p className="w-fit rounded-full border border-white/15 bg-white/[0.03] px-4 py-1.5 text-[10px] uppercase tracking-[0.22em] text-white/65 md:text-xs md:tracking-[0.2em]">
-              AI · Product Design · CMS · 2026
-            </p>
-            <div className="space-y-6">
-              <h1 className="text-[clamp(2.5rem,8vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.03em]">
-                AI Page Creator
-              </h1>
-              <p className="text-xl font-medium text-white/50 md:text-2xl">
-                Client: <span className="text-white/85">Qonto</span>
-              </p>
-            </div>
-          </div>
-        </motion.section>
+      <CaseStudyIntro
+        lead="Qonto's CMS was being used by teams who moved fast and thought in outcomes, not design systems. The pages they built were almost right — which is worse than obviously wrong. This project was about closing that gap without making the design team the solution."
+        meta={[
+          { label: "Year", value: "2026" },
+          { label: "Client", value: "Qonto" },
+          { label: "Role", value: "Senior Product designer" },
+          { label: "Deliverables", value: deliverables.join(", ") },
+          {
+            label: "Status",
+            value:
+              "In progress — currently being validated with SEO, Content, Development, and Brand teams.",
+          },
+        ]}
+      />
 
-        {/* OVERVIEW */}
-        <motion.section
-          className="mx-auto max-w-7xl px-6 py-20 sm:px-10 md:px-16 md:py-28"
-          {...fadeUp}
-        >
-          <div className="mb-12 md:mb-16">
-            <SectionTitle>( Overview )</SectionTitle>
-          </div>
-          <div className="grid gap-12 border-b border-white/[0.06] pb-20 md:grid-cols-2 md:gap-16 md:pb-28">
-            <div className="space-y-6">
-              <p className="max-w-xl text-lg leading-relaxed text-white/80 md:text-xl">
-                Qonto's CMS was being used by teams who moved fast and thought in outcomes, not
-                design systems. The pages they built were almost right — which is worse than
-                obviously wrong. This project was about closing that gap without making the design
-                team the solution.
-              </p>
-            </div>
-            <dl className="space-y-6 text-sm md:text-base">
-              <div className="flex flex-col gap-1 border-t border-white/10 pt-6 first:border-t-0 first:pt-0">
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-white/45">Year</dt>
-                <dd className="text-white/90">2026</dd>
-              </div>
-              <div className="flex flex-col gap-1 border-t border-white/10 pt-6">
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-white/45">Client</dt>
-                <dd className="text-white/90">Qonto</dd>
-              </div>
-              <div className="flex flex-col gap-1 border-t border-white/10 pt-6">
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-white/45">Role</dt>
-                <dd className="text-white/90">Senior Product designer</dd>
-              </div>
-              <div className="flex flex-col gap-1 border-t border-white/10 pt-6">
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-white/45">
-                  Deliverables
-                </dt>
-                <dd className="leading-relaxed text-white/90">{deliverables.join(", ")}</dd>
-              </div>
-              <div className="flex flex-col gap-1 border-t border-white/10 pt-6">
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-white/45">Status</dt>
-                <dd className="leading-relaxed text-white/90">
-                  In progress — currently being validated with SEO, Content, Development, and Brand
-                  teams.
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </motion.section>
-
-        {/* PROBLEM */}
-        <motion.section
-          className="mx-auto max-w-7xl px-6 sm:px-10 md:px-16"
-          {...fadeUp}
-        >
-          <div className="mb-12 md:mb-16">
-            <SectionTitle>( Problem )</SectionTitle>
-          </div>
-          <p className="mb-14 max-w-3xl text-lg leading-relaxed text-white/80 md:mb-20 md:text-xl">
-            The design team was a bottleneck they hadn't designed themselves into. The CMS gave
-            stakeholders full freedom, without enough guidance. The result was predictable.
-          </p>
-        </motion.section>
-
-        <motion.section
-          className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-6 sm:px-10 md:grid-cols-3 md:gap-y-8 md:px-16"
-          variants={sectionStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.12 }}
-        >
+      <CaseStudySection label="(01) PROBLEM">
+        <p className="body-l measure mb-14 md:mb-20">
+          The design team was a bottleneck they hadn&apos;t designed themselves into. The CMS gave
+          stakeholders full freedom, without enough guidance. The result was predictable.
+        </p>
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3">
           {problems.map((item) => (
-            <motion.article
-              key={item.n}
-              variants={itemReveal}
-              className="flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.02] p-8 md:p-9"
-            >
-              <span className="mb-6 font-mono text-xs tabular-nums text-white/35">
-                {item.n}
-              </span>
-              <h3 className="mb-4 text-lg font-bold tracking-tight text-white md:text-xl">
-                {item.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-white/60 md:text-[0.9375rem]">
-                {item.body}
-              </p>
-            </motion.article>
+            <article key={item.n} className="surface-card">
+              <span className="label mb-6 block">{item.n}</span>
+              <h3 className="heading-m mb-4">{item.title}</h3>
+              <p className="body-m text-text-secondary">{item.body}</p>
+            </article>
           ))}
-        </motion.section>
+        </div>
+      </CaseStudySection>
 
-        {/* BEFORE / AFTER */}
-        <motion.section
-          className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16"
-          {...fadeUp}
-        >
-          <figure className="mx-auto max-w-[1024px] overflow-hidden rounded-2xl border border-white/[0.08] bg-transparent p-2 md:p-3">
-            <img
-              src="/current-situation-before-ai.svg"
-              alt="Before and after comparison of stakeholder-generated pages — pre-AI templates vs. AI-generated compliant output"
-              className="mx-auto block h-auto w-full rounded-xl"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </motion.section>
-
-        <section className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16">
-          <PullQuote
-            quote="I spend more time chasing the design team than building the actual partnership."
-            attribution="Partnership Manager, Qonto · User interview"
+      <motion.section className="page-shell" {...fadeUp}>
+        <figure className="mx-auto max-w-[1024px] overflow-hidden border border-border p-2 md:p-3">
+          <img
+            src="/current-situation-before-ai.svg"
+            alt="Before and after comparison of stakeholder-generated pages — pre-AI templates vs. AI-generated compliant output"
+            className="mx-auto block h-auto w-full"
+            loading="lazy"
+            decoding="async"
           />
-        </section>
+        </figure>
+      </motion.section>
 
-        {/* DISCOVERY */}
-        <motion.section
-          className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16"
-          {...fadeUp}
-        >
-          <div className="mb-12 md:mb-16">
-            <SectionTitle>( Discovery )</SectionTitle>
-          </div>
-        </motion.section>
+      <section className="page-shell mt-16 md:mt-24">
+        <PullQuote
+          quote="I spend more time chasing the design team than building the actual partnership."
+          attribution="Partnership Manager, Qonto · User interview"
+        />
+      </section>
 
-        <motion.section
-          className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-6 sm:px-10 md:grid-cols-3 md:gap-y-8 md:px-16"
-          variants={sectionStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.12 }}
-        >
+      <CaseStudySection label="(02) DISCOVERY">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {discovery.map((item) => (
-            <motion.article
-              key={item.title}
-              variants={itemReveal}
-              className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#080809] p-8 md:p-9"
-            >
-              <h3 className="mb-4 text-lg font-bold tracking-tight text-white md:text-xl">
-                {item.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-white/60 md:text-[0.9375rem]">
-                {item.body}
-              </p>
-            </motion.article>
+            <article key={item.title} className="surface-card">
+              <h3 className="heading-m mb-4">{item.title}</h3>
+              <p className="body-m text-text-secondary">{item.body}</p>
+            </article>
           ))}
-        </motion.section>
-
-        <motion.section
-          className="mx-auto mt-14 max-w-7xl px-6 sm:px-10 md:mt-20 md:px-16"
-          {...fadeUp}
-        >
-          <div className="rounded-2xl border border-white/[0.12] bg-white/[0.03] p-8 md:p-12">
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.28em] text-white/55 md:text-xs">
-              How Might We
-            </p>
-            <p className="max-w-4xl text-xl font-medium leading-[1.35] tracking-[-0.01em] text-white/92 md:text-2xl lg:text-[1.75rem]">
-              How might we give non-designer stakeholders the freedom to build pages fast — while
-              ensuring every output is automatically compliant with Qonto's design system?
-            </p>
-          </div>
-        </motion.section>
-
-        {/* PROCESS */}
-        <motion.section
-          className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16"
-          {...fadeUp}
-        >
-          <div className="mb-12 md:mb-16">
-            <SectionTitle>( Process )</SectionTitle>
-          </div>
-        </motion.section>
-
-        <motion.section
-          className="mx-auto max-w-7xl px-6 sm:px-10 md:px-16"
-          variants={sectionStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.08 }}
-        >
-          <ol className="space-y-16 md:space-y-20">
-            {processSteps.map((step) => (
-              <motion.li
-                key={step.n}
-                variants={itemReveal}
-                className="grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-10 md:grid-cols-[120px_1fr] md:gap-12 md:pt-12"
-              >
-                <span className="font-mono text-xs tabular-nums text-white/45 md:text-sm">
-                  {step.n}
-                </span>
-                <div className="space-y-6">
-                  <h3 className="text-2xl font-bold leading-[1.15] tracking-[-0.01em] text-white md:text-3xl">
-                    {step.title}
-                  </h3>
-                  <p className="max-w-3xl text-base leading-relaxed text-white/70 md:text-lg">
-                    {step.body}
-                  </p>
-                  {step.aside ? (
-                    <aside className="max-w-3xl border-l-2 border-white/20 pl-5 text-sm italic leading-relaxed text-white/55 md:text-[0.9375rem]">
-                      {step.aside}
-                    </aside>
-                  ) : null}
-                  {step.concepts ? (
-                    <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-                      {step.concepts.map((concept) => (
-                        <article
-                          key={concept.name}
-                          className={`flex flex-col rounded-2xl border p-6 md:p-7 ${
-                            concept.selected
-                              ? "border-white/30 bg-white/[0.05]"
-                              : "border-white/[0.08] bg-white/[0.02]"
-                          }`}
-                        >
-                          <div className="mb-5 flex items-center justify-between">
-                            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
-                              {concept.label}
-                            </span>
-                            {concept.selected ? (
-                              <span className="rounded-full border border-white/30 bg-white/[0.06] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/85">
-                                Selected
-                              </span>
-                            ) : null}
-                          </div>
-                          <h4 className="mb-3 text-base font-bold tracking-tight text-white md:text-lg">
-                            {concept.name}
-                          </h4>
-                          <p className="mb-5 text-sm leading-relaxed text-white/65">
-                            {concept.description}
-                          </p>
-                          <p className="mt-auto text-sm italic leading-relaxed text-white/50">
-                            {concept.verdict}
-                          </p>
-                        </article>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              </motion.li>
-            ))}
-          </ol>
-        </motion.section>
-
-        {/* AI SYSTEM DIAGRAM */}
-        <motion.section
-          className="mx-auto mt-20 w-full max-w-[92rem] px-3 sm:px-6 md:mt-28 md:px-8"
-          {...fadeUp}
-        >
-          <figure className="mx-auto max-w-[1440px] overflow-hidden rounded-2xl border border-white/[0.08] bg-transparent p-2 md:p-3">
-            <img
-              src="/ai-schema-conversational-page-creator.svg"
-              alt="AI system architecture diagram — how user input, design system constraints, and content guidelines flow through the model"
-              className="mx-auto block h-auto w-full rounded-xl"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </motion.section>
-
-        {/* DESIGNING FOR AI BEHAVIOUR */}
-        <motion.section
-          className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16"
-          {...fadeUp}
-        >
-          <div className="mb-12 md:mb-16">
-            <SectionTitle>( Designing for AI behaviour )</SectionTitle>
-          </div>
-          <p className="mb-14 max-w-3xl text-lg leading-relaxed text-white/80 md:mb-20 md:text-xl">
-            Choosing AI was the straightforward part. The harder question was: what happens when
-            it's wrong? These are the failure modes that shaped every decision in this project —
-            and the design response to each.
+        </div>
+        <div className="mt-14 border border-border bg-bg-subtle p-8 md:mt-20 md:p-12">
+          <p className="label mb-5">How Might We</p>
+          <p className="heading-m max-w-4xl">
+            How might we give non-designer stakeholders the freedom to build pages fast — while
+            ensuring every output is automatically compliant with Qonto&apos;s design system?
           </p>
-        </motion.section>
+        </div>
+      </CaseStudySection>
 
-        <motion.section
-          className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-6 sm:px-10 md:grid-cols-2 md:gap-y-8 md:px-16"
+      <CaseStudySection label="(03) PROCESS">
+        <ol className="space-y-16 md:space-y-20">
+          {processSteps.map((step) => (
+            <li
+              key={step.n}
+              className="grid grid-cols-1 gap-6 border-t border-border pt-10 md:grid-cols-[120px_1fr] md:gap-12 md:pt-12"
+            >
+              <span className="label">{step.n}</span>
+              <div className="space-y-6">
+                <h3 className="heading-m">{step.title}</h3>
+                <p className="body-m measure text-text-secondary">{step.body}</p>
+                {step.aside ? (
+                  <aside className="measure border-l border-border-strong pl-5 body-m text-text-secondary">
+                    {step.aside}
+                  </aside>
+                ) : null}
+                {step.concepts ? (
+                  <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+                    {step.concepts.map((concept) => (
+                      <article
+                        key={concept.name}
+                        className={`flex flex-col border p-6 md:p-7 ${
+                          concept.selected ? "border-border-strong bg-bg-subtle" : "border-border"
+                        }`}
+                      >
+                        <div className="mb-5 flex items-center justify-between gap-3">
+                          <span className="label">{concept.label}</span>
+                          {concept.selected ? <Tag>Selected</Tag> : null}
+                        </div>
+                        <h4 className="heading-m mb-3 text-[clamp(22px,2vw,28px)]">{concept.name}</h4>
+                        <p className="body-m mb-5 text-text-secondary">{concept.description}</p>
+                        <p className="mt-auto body-m text-text-secondary">{concept.verdict}</p>
+                      </article>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </CaseStudySection>
+
+      <motion.section className="page-shell" {...fadeUp}>
+        <figure className="mx-auto max-w-[1440px] overflow-hidden border border-border p-2 md:p-3">
+          <img
+            src="/ai-schema-conversational-page-creator.svg"
+            alt="AI system architecture diagram — how user input, design system constraints, and content guidelines flow through the model"
+            className="mx-auto block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </motion.section>
+
+      <CaseStudySection label="(04) DESIGNING FOR AI BEHAVIOUR">
+        <p className="body-l measure mb-14 md:mb-20">
+          Choosing AI was the straightforward part. The harder question was: what happens when
+          it&apos;s wrong? These are the failure modes that shaped every decision in this project —
+          and the design response to each.
+        </p>
+        <motion.div
+          className="grid grid-cols-1 gap-8 md:grid-cols-2"
           variants={sectionStagger}
           initial="hidden"
           whileInView="visible"
@@ -582,143 +367,68 @@ export default function AiPageGeneratorCaseStudy() {
         >
           <FailureModeCard title="Failure modes" rows={failureModesLeft} />
           <FailureModeCard title="Failure modes" rows={failureModesRight} />
-        </motion.section>
+        </motion.div>
+      </CaseStudySection>
 
-        <section className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16">
-          <PullQuote
-            quote="The conversation is not free-form by accident. Every constraint is a design decision. The AI can produce output without them — the question is whether that output is safe to publish."
-            attribution="Design rationale"
-          />
-        </section>
+      <section className="page-shell">
+        <PullQuote
+          quote="The conversation is not free-form by accident. Every constraint is a design decision. The AI can produce output without them — the question is whether that output is safe to publish."
+          attribution="Design rationale"
+        />
+      </section>
 
-        {/* PROTOTYPE */}
-        <motion.section
-          className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16"
-          {...fadeUp}
-        >
-          <div className="mb-10 md:mb-14">
-            <SectionTitle>( Prototype )</SectionTitle>
-          </div>
-          <div className="mb-10 space-y-4 md:mb-14">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-white/55 md:text-xs">
-              Interactive Prototype
-            </p>
-            <p className="max-w-3xl text-base leading-relaxed text-white/70 md:text-lg">
-              The prototype demonstrates the full end-to-end flow. Select the Product Launch page
-              type on the onboarding step and follow the suggestions to experience the full journey.
-              This prototype was rebuilt to hide key company information.
-            </p>
-          </div>
-        </motion.section>
+      <CaseStudySection label="(05) PROTOTYPE">
+        <p className="label mb-4">Interactive Prototype</p>
+        <p className="body-m measure mb-10 text-text-secondary md:mb-14">
+          The prototype demonstrates the full end-to-end flow. Select the Product Launch page
+          type on the onboarding step and follow the suggestions to experience the full journey.
+          This prototype was rebuilt to hide key company information.
+        </p>
+        <Prototype />
+      </CaseStudySection>
 
-        <motion.section
-          className="mx-auto max-w-7xl px-6 pb-4 sm:px-10 md:px-16"
-          {...fadeUp}
-        >
-          <Prototype />
-        </motion.section>
-
-        {/* KEY DESIGN DECISIONS */}
-        <motion.section
-          className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16"
-          {...fadeUp}
-        >
-          <div className="mb-12 md:mb-16">
-            <SectionTitle>( Key design decisions )</SectionTitle>
-          </div>
-        </motion.section>
-
-        <motion.section
-          className="mx-auto max-w-7xl px-6 sm:px-10 md:px-16"
-          variants={sectionStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.08 }}
-        >
-          <ol className="space-y-14 md:space-y-20">
-            {keyDecisions.map((item) => (
-              <motion.li
-                key={item.n}
-                variants={itemReveal}
-                className="grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-10 md:grid-cols-[260px_1fr] md:gap-12 md:pt-12"
-              >
-                <div className="flex flex-col gap-3">
-                  <span className="font-mono text-xs tabular-nums text-white/45 md:text-sm">
-                    {item.n}
-                  </span>
-                  <h3 className="text-xl italic leading-[1.15] tracking-[-0.01em] text-white/90 md:text-2xl">
-                    {item.title}
-                  </h3>
-                </div>
-                <div className="space-y-5">
-                  {item.body.map((para, i) => (
-                    <p
-                      key={i}
-                      className="max-w-3xl text-base leading-relaxed text-white/70 md:text-lg"
-                    >
-                      {para}
-                    </p>
-                  ))}
-                </div>
-              </motion.li>
-            ))}
-          </ol>
-        </motion.section>
-
-        {/* REFLECTION */}
-        <motion.section
-          className="mx-auto mt-20 max-w-7xl px-6 sm:px-10 md:mt-28 md:px-16"
-          {...fadeUp}
-        >
-          <div className="mb-12 md:mb-16">
-            <SectionTitle>( Reflection )</SectionTitle>
-          </div>
-        </motion.section>
-
-        <motion.section
-          className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-6 pb-20 sm:px-10 md:grid-cols-2 md:gap-y-10 md:px-16 md:pb-28"
-          variants={sectionStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          {reflections.map((item) => (
-            <motion.article
-              key={item.title}
-              variants={itemReveal}
-              className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#080809] p-8 md:p-10"
+      <CaseStudySection label="(06) KEY DESIGN DECISIONS">
+        <ol className="space-y-14 md:space-y-20">
+          {keyDecisions.map((item) => (
+            <li
+              key={item.n}
+              className="grid grid-cols-1 gap-6 border-t border-border pt-10 md:grid-cols-[260px_1fr] md:gap-12 md:pt-12"
             >
-              <h3 className="mb-5 text-lg font-bold tracking-tight text-white md:text-xl">
-                {item.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-white/65 md:text-[0.9375rem]">
-                {item.body}
-              </p>
-            </motion.article>
+              <div className="flex flex-col gap-3">
+                <span className="label">{item.n}</span>
+                <h3 className="heading-m">{item.title}</h3>
+              </div>
+              <div className="space-y-5">
+                {item.body.map((para, i) => (
+                  <p key={i} className="body-m measure text-text-secondary">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </li>
           ))}
-        </motion.section>
+        </ol>
+      </CaseStudySection>
 
-        {/* FOOTER NAV */}
-        <motion.footer
-          className="border-t border-white/10 px-6 py-16 sm:px-10 md:px-16 md:py-20"
-          {...fadeUp}
-        >
-          <nav className="mx-auto flex max-w-7xl flex-col gap-10 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-            <Link
-              href="/#works"
-              className="text-2xl font-bold tracking-tight text-white/80 transition hover:text-white md:text-3xl lg:text-4xl"
-            >
-              ← Back to Works
-            </Link>
-            <Link
-              href="/#works"
-              className="text-2xl font-bold tracking-tight text-white/80 transition hover:text-white md:text-3xl lg:text-4xl"
-            >
-              Next Project →
-            </Link>
-          </nav>
-        </motion.footer>
-      </main>
-    </div>
+      <motion.section
+        className="page-shell section-gap grid grid-cols-1 gap-8 md:grid-cols-2"
+        variants={sectionStagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+      >
+        <motion.div variants={itemReveal} className="md:col-span-2">
+          <SectionLabel>(07) REFLECTION</SectionLabel>
+        </motion.div>
+        {reflections.map((item) => (
+          <motion.article key={item.title} variants={itemReveal} className="surface-card">
+            <h3 className="heading-m mb-5">{item.title}</h3>
+            <p className="body-m text-text-secondary">{item.body}</p>
+          </motion.article>
+        ))}
+      </motion.section>
+
+      <CaseStudyFooterNav nextHref="/#works" />
+    </CaseStudyFrame>
   );
 }

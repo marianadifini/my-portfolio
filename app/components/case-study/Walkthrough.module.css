@@ -1,0 +1,99 @@
+.root { margin: 0; }
+
+/* Side layout: steps on the left, screen on the right, 1344 wide in Figma. */
+.root[data-layout="side"] {
+  width: min(1344px, 100vw - 48px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.frame {
+  display: contents;
+}
+
+.root[data-layout="side"] .frame {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: start;
+  padding-left: 96px;
+}
+
+/* The stage breaks out of the text column a little (1288 next to 1152 in Figma). */
+.viewport {
+  position: relative;
+  overflow: hidden;
+  width: min(1288px, 100vw - 2 * var(--space-24, 24px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+  aspect-ratio: var(--ratio);
+  background: #eef1f6;
+  border-radius: var(--radius-md, 20px);
+  container-type: size;
+}
+
+.root[data-layout="side"] .viewport {
+  width: 100%;
+  margin-left: 0;
+  transform: none;
+}
+
+.stage { position: absolute; inset: 0; }
+
+.screen {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0s 500ms; /* the old screen waits underneath, so the fade never flashes */
+}
+.screen[data-active="true"] { opacity: 1; z-index: 1; transition: opacity 500ms ease-in-out; }
+
+/* Square (friction) becomes round (flow) every time it lands on something. */
+.ring {
+  position: absolute; z-index: 2;
+  border: max(2px, 0.23cqw) solid var(--color-accent, #ff4d1c);
+  border-radius: 10px;
+  transition: left 700ms ease-in-out, top 700ms ease-in-out, width 700ms ease-in-out, height 700ms ease-in-out;
+}
+.ring[data-beat="0"] { animation: soften-a 900ms ease-in-out both; }
+.ring[data-beat="1"] { animation: soften-b 900ms ease-in-out both; }
+@keyframes soften-a { 0%, 45% { border-radius: 0; } 100% { border-radius: 10px; } }
+@keyframes soften-b { 0%, 45% { border-radius: 0; } 100% { border-radius: 10px; } }
+
+.cursor {
+  position: absolute; z-index: 3;
+  width: 2.33%;
+  height: auto;
+  transform: translate(-10%, -8%); /* the tip, not the box, sits on the point */
+  transition: left 700ms ease-in-out, top 700ms ease-in-out;
+}
+
+/* On a phone the full editor would be unreadable, so the camera zooms in and follows the focus. */
+@media (max-width: 900px) {
+  .root[data-layout="side"] .frame {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+    row-gap: var(--space-24, 24px);
+  }
+  .root[data-layout="side"] .viewport { order: -1; }
+}
+
+@media (max-width: 700px) {
+  .viewport { aspect-ratio: 4 / 5; }
+  .stage {
+    --h: 100cqh;
+    --sw: calc(var(--h) * var(--ratio));
+    inset: 0 auto auto 0;
+    width: var(--sw); height: var(--h);
+    transform: translateX(clamp(100cqw - var(--sw), 50cqw - var(--sw) * var(--fx), 0px));
+    transition: transform 700ms ease-in-out;
+  }
+  .cursor { width: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .ring, .cursor, .stage { transition: none; }
+  .ring[data-beat] { animation: none; }
+}

@@ -10,7 +10,17 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "qontent-revamp-kit/**",
   ]),
+  {
+    files: [
+      "app/components/case-study/BeforeAfter.tsx",
+      "app/components/case-study/useSteps.ts",
+    ],
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

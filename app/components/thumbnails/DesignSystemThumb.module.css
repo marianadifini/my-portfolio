@@ -1,0 +1,264 @@
+.board {
+  --bg: #ffffff;
+  --border: #c5cedb;
+  --grid: #dde3ec;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --accent: #4f46e5;
+  --accent-text: #ffffff;
+  --field: #0f172a0d;
+  --success: #d7f5e4;
+  --toggle-off: #0f172a0d;
+  --toggle-on: #4f46e5;
+  --knob-off: #ffffff;
+  --knob-on: #ffffff;
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 480px;
+  height: 270px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  transition:
+    background-color 520ms var(--ease-out),
+    border-color 520ms var(--ease-out),
+    color 520ms var(--ease-out);
+}
+
+.board[data-theme="dark"] {
+  --bg: #0a0f1f;
+  --border: #64748b;
+  --grid: #f8fafc29;
+  --text: #f8fafc;
+  --text-secondary: #c5cedb;
+  --accent: #818cf8;
+  --accent-text: #0a0f1f;
+  --field: #f8fafc14;
+  --success: #14532d;
+  --toggle-off: #f8fafc14;
+  --toggle-on: #818cf8;
+  --knob-off: #f8fafc;
+  --knob-on: #0f172a;
+}
+
+.cell {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 135px;
+  overflow: hidden;
+  border-color: var(--grid);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color 520ms var(--ease-out);
+}
+
+.cellButton,
+.cellToggle,
+.cellCheckbox,
+.cellDropdown {
+  border-right-width: 1px;
+}
+
+.cellButton,
+.cellToggle,
+.cellBadge {
+  border-bottom-width: 1px;
+}
+
+.cellButton,
+.cellCheckbox {
+  left: -1px;
+}
+
+.cellToggle,
+.cellDropdown {
+  left: 159px;
+}
+
+.cellBadge,
+.cellTabs {
+  left: 319px;
+}
+
+.cellButton,
+.cellToggle,
+.cellBadge {
+  top: -1px;
+}
+
+.cellCheckbox,
+.cellDropdown,
+.cellTabs {
+  top: 134px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  min-width: 120px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  line-height: 20px;
+  transition:
+    background-color 520ms var(--ease-out),
+    color 520ms var(--ease-out);
+}
+
+.toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--toggle-off);
+  transition: background-color 280ms var(--ease-out);
+}
+
+.board[data-toggle="on"] .toggle {
+  background: var(--toggle-on);
+}
+
+.knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--knob-off);
+  transition:
+    transform 280ms var(--ease-out),
+    background-color 280ms var(--ease-out);
+}
+
+.board[data-toggle="on"] .knob {
+  transform: translateX(20px);
+  background: var(--knob-on);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--success);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  transition:
+    background-color 520ms var(--ease-out),
+    color 520ms var(--ease-out);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+  transition: color 520ms var(--ease-out);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: background-color 520ms var(--ease-out);
+}
+
+.dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 120px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+  transition: color 520ms var(--ease-out);
+}
+
+.dropdown p {
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--field);
+  transition: background-color 520ms var(--ease-out);
+}
+
+.field span {
+  flex: 1;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+}
+
+.tab,
+.tabOn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  line-height: 20px;
+  transition: color 520ms var(--ease-out);
+}
+
+.tabOn {
+  color: var(--text);
+}
+
+.tab {
+  color: var(--text-secondary);
+}
+
+.tabOn img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board,
+  .cell,
+  .button,
+  .toggle,
+  .knob,
+  .badge,
+  .checkbox,
+  .box,
+  .dropdown,
+  .field,
+  .tab,
+  .tabOn {
+    transition: none;
+  }
+}
