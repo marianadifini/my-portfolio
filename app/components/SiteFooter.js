@@ -1,4 +1,4 @@
-import { BrandMark, NavLink } from "./ui";
+import { BrandMark, NavLink, Period } from "./ui";
 
 export default function SiteFooter() {
   return (
@@ -6,6 +6,7 @@ export default function SiteFooter() {
       <div className="mx-auto flex w-full max-w-[var(--content-max)] flex-col gap-12">
         <p className="display-l">
           Based in Europe · Open to remote/hybrid
+          <Period />
         </p>
         <nav className="flex flex-wrap gap-8">
           <NavLink href="mailto:marianadifini@gmail.com" index="01">

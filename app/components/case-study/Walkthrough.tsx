@@ -24,9 +24,10 @@ type Props = {
   steps: WalkthroughStep[];
   width?: number;
   height?: number;
+  layout?: "below" | "side";
 };
 
-export function Walkthrough({ title, steps, width = 1288, height = 776 }: Props) {
+export function Walkthrough({ title, steps, width = 1288, height = 776, layout = "side" }: Props) {
   // Each step holds for its dwell time, plus the 700ms the ring needs to get there.
   const { ref, index, playing, running, duration, toggle, goTo } = useSteps<HTMLElement>(
     steps.map((s) => s.dwell * 1000 + 700),
@@ -45,66 +46,85 @@ export function Walkthrough({ title, steps, width = 1288, height = 776 }: Props)
       role="group"
       aria-label={title}
       data-running={running}
+      data-layout={layout}
       style={{ "--ratio": width / height } as CSSProperties}
     >
-      <div className={styles.viewport}>
-        <div
-          className={styles.stage}
-          style={{ "--fx": (x + w / 2) / width, "--fy": (y + h / 2) / height } as CSSProperties}
-        >
-          {screens.map((src) => (
-            // Plain <img> on purpose: these are pre-sized WebP files that must stay stacked and in sync.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={src}
-              src={src}
-              alt={src === step.src ? step.alt : ""}
-              aria-hidden={src !== step.src}
-              width={width}
-              height={height}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className={styles.screen}
-              data-active={src === step.src}
-            />
-          ))}
-          <span
-            className={styles.ring}
-            data-beat={index % 2}
-            aria-hidden="true"
-            style={{ left: px(x), top: py(y), width: px(w), height: py(h) }}
+      <div className={styles.frame}>
+        {layout === "side" && (
+          <StepControls
+            title={title}
+            labels={steps.map((s) => s.label)}
+            index={index}
+            playing={playing}
+            running={running}
+            duration={duration}
+            onToggle={toggle}
+            onSelect={goTo}
+            layout={layout}
           />
-          {step.cursor && (
-            <svg
-              className={styles.cursor}
-              style={{ left: px(step.cursor[0]), top: py(step.cursor[1]) }}
-              viewBox="0 0 30 38"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 3V31L10 24L15 35L20.5 32.6L15.5 21.8H25L3 3Z"
-                fill="#050505"
-                stroke="white"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
+        )}
+        <div className={styles.viewport}>
+          <div
+            className={styles.stage}
+            style={{ "--fx": (x + w / 2) / width, "--fy": (y + h / 2) / height } as CSSProperties}
+          >
+            {screens.map((src) => (
+              // Plain <img> on purpose: these are pre-sized WebP files that must stay stacked and in sync.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={src}
+                src={src}
+                alt={src === step.src ? step.alt : ""}
+                aria-hidden={src !== step.src}
+                width={width}
+                height={height}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className={styles.screen}
+                data-active={src === step.src}
               />
-            </svg>
-          )}
+            ))}
+            <span
+              className={styles.ring}
+              data-beat={index % 2}
+              aria-hidden="true"
+              style={{ left: px(x), top: py(y), width: px(w), height: py(h) }}
+            />
+            {step.cursor && (
+              <svg
+                className={styles.cursor}
+                style={{ left: px(step.cursor[0]), top: py(step.cursor[1]) }}
+                viewBox="0 0 30 38"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 3V31L10 24L15 35L20.5 32.6L15.5 21.8H25L3 3Z"
+                  fill="#050505"
+                  stroke="white"
+                  strokeWidth="2.5"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
+          </div>
         </div>
-      </div>
 
-      <StepControls
-        title={title}
-        labels={steps.map((s) => s.label)}
-        index={index}
-        playing={playing}
-        running={running}
-        duration={duration}
-        onToggle={toggle}
-        onSelect={goTo}
-      />
+        {layout !== "side" && (
+          <StepControls
+            title={title}
+            labels={steps.map((s) => s.label)}
+            index={index}
+            playing={playing}
+            running={running}
+            duration={duration}
+            onToggle={toggle}
+            onSelect={goTo}
+            layout={layout}
+          />
+        )}
+      </div>
     </figure>
   );
 }

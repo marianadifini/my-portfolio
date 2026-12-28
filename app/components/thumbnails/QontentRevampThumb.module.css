@@ -1,0 +1,339 @@
+.lid,
+.base,
+.notch,
+.oldScreen,
+.screen,
+.canvas,
+.barLine,
+.pageName,
+.preview,
+.publish,
+.structureLine,
+.settingsLine,
+.selectedSection,
+.sectionIcon,
+.sectionIconOn,
+.sectionName,
+.sectionNameOn,
+.page,
+.hero,
+.headline,
+.pageText,
+.cardLeft,
+.cardRight,
+.settingName,
+.setting,
+.fieldLabel,
+.field,
+.divider {
+  position: absolute;
+}
+
+.lid {
+  left: 88px;
+  top: 45px;
+  width: 384px;
+  height: 250px;
+  border: 1px solid #0a0a0a;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.base {
+  left: 52px;
+  top: 295px;
+  width: 456px;
+  height: 10px;
+  border: 1px solid #0a0a0a;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.notch {
+  left: 252px;
+  top: 295px;
+  width: 56px;
+  height: 3px;
+  border-radius: 1px;
+  background: #0a0a0a;
+}
+
+.oldScreen,
+.screen {
+  left: 98px;
+  top: 55px;
+  width: 364px;
+  height: 230px;
+  border: 1px solid #deded8;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.fieldLabel {
+  width: 31px;
+  height: 3px;
+  border-radius: 0.5px;
+  background: #deded8;
+}
+
+.field {
+  width: 75px;
+  height: 12px;
+  border: 1px solid #deded8;
+  border-radius: 1px;
+  background: #efefeb;
+}
+
+.canvas {
+  left: 186px;
+  top: 84px;
+  width: 188px;
+  height: 201px;
+  background: #f5f5f2;
+}
+
+.barLine {
+  left: 98px;
+  top: 83px;
+  width: 364px;
+  height: 1px;
+  background: #deded8;
+}
+
+.pageName {
+  left: 110px;
+  top: 67px;
+  width: 48px;
+  height: 5px;
+  border-radius: 1px;
+  background: #0a0a0a;
+}
+
+.preview {
+  left: 374px;
+  top: 63px;
+  width: 36px;
+  height: 13px;
+  border: 1px solid #deded8;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.publish {
+  left: 416px;
+  top: 62.5px;
+  width: 38px;
+  height: 14px;
+  border-radius: 2px;
+  background: #ff4d1c;
+}
+
+.structureLine {
+  left: 185.5px;
+  top: 84px;
+  width: 1px;
+  height: 201px;
+  background: #deded8;
+}
+
+.settingsLine {
+  left: 373.5px;
+  top: 84px;
+  width: 1px;
+  height: 201px;
+  background: #deded8;
+}
+
+.selectedSection {
+  left: 104px;
+  top: 94px;
+  width: 76px;
+  height: 16px;
+  border: 1px solid #deded8;
+  border-radius: 2px;
+  background: #f5f5f2;
+}
+
+.sectionIcon,
+.sectionIconOn {
+  left: 109.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+}
+
+.sectionIcon {
+  background: #deded8;
+}
+
+.sectionIconOn {
+  background: #0a0a0a;
+}
+
+.sectionName,
+.sectionNameOn {
+  left: 122px;
+  height: 4px;
+  border-radius: 1px;
+}
+
+.sectionName {
+  background: #deded8;
+}
+
+.sectionNameOn {
+  background: #0a0a0a;
+}
+
+.page {
+  left: 224px;
+  top: 99px;
+  width: 112px;
+  height: 172px;
+  border: 1px solid #deded8;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.hero {
+  left: 232px;
+  top: 107px;
+  width: 96px;
+  height: 60px;
+  border-radius: 1px;
+  background: #0a0a0a;
+}
+
+.headline {
+  left: 232px;
+  top: 176.5px;
+  width: 56px;
+  height: 5px;
+  border-radius: 1px;
+  background: #0a0a0a;
+}
+
+.pageText {
+  left: 232px;
+  top: 187px;
+  width: 80px;
+  height: 4px;
+  border-radius: 1px;
+  background: #deded8;
+}
+
+.cardLeft,
+.cardRight {
+  top: 201px;
+  width: 46px;
+  height: 60px;
+  border: 1px solid #deded8;
+  border-radius: 1px;
+  background: #ffffff;
+}
+
+.cardLeft {
+  left: 232px;
+}
+
+.cardRight {
+  left: 282px;
+}
+
+.settingName {
+  left: 384px;
+  width: 28px;
+  height: 4px;
+  border-radius: 1px;
+  background: #deded8;
+}
+
+.setting {
+  left: 384px;
+  width: 68px;
+  height: 13px;
+  border: 1px solid #deded8;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.reveal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 98px;
+  height: 350px;
+  overflow: hidden;
+  animation: sweep 8.4s var(--ease-glide) infinite;
+}
+
+.revealInner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 350px;
+}
+
+.divider {
+  left: 97.25px;
+  top: 55px;
+  width: 1.5px;
+  height: 230px;
+  background: #0a0a0a;
+  opacity: 0;
+  animation: divider 8.4s var(--ease-glide) infinite;
+}
+
+@keyframes sweep {
+  0%,
+  16% {
+    width: 98px;
+  }
+  48%,
+  78% {
+    width: 463px;
+  }
+  90%,
+  100% {
+    width: 98px;
+  }
+}
+
+@keyframes divider {
+  0%,
+  16% {
+    left: 97.25px;
+    opacity: 0;
+  }
+  18% {
+    left: 97.25px;
+    opacity: 1;
+  }
+  48% {
+    left: 461.5px;
+    opacity: 1;
+  }
+  52%,
+  78% {
+    left: 461.5px;
+    opacity: 0;
+  }
+  90%,
+  100% {
+    left: 97.25px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    width: 463px;
+    animation: none;
+  }
+
+  .divider {
+    animation: none;
+    opacity: 0;
+  }
+}

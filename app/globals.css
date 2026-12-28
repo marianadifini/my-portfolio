@@ -481,12 +481,12 @@ body {
   background: var(--color-bg-subtle);
 }
 
-.work-card-media img,
-.work-card-media span {
+.work-card-media > img,
+.work-card-media > span {
   transition: transform 400ms var(--ease-out);
 }
 
-.work-card:hover .work-card-media img {
+.work-card:hover .work-card-media > img {
   transform: scale(1.02);
 }
 
@@ -552,7 +552,7 @@ body {
     scroll-behavior: auto;
   }
 
-  .work-card-media img,
+  .work-card-media > img,
   .work-card .work-card-dot {
     transition: none;
   }

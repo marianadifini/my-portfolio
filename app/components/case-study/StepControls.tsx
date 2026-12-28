@@ -13,11 +13,12 @@ type Props = {
   duration: number;
   onToggle: () => void;
   onSelect: (index: number) => void;
+  layout?: "below" | "side";
 };
 
-export function StepControls({ title, labels = [], index, playing, running, duration, onToggle, onSelect }: Props) {
+export function StepControls({ title, labels = [], index, playing, running, duration, onToggle, onSelect, layout = "below" }: Props) {
   return (
-    <figcaption className={styles.controls}>
+    <figcaption className={styles.controls} data-layout={layout}>
       <button type="button" className={styles.toggle} onClick={onToggle}>
         {playing ? "Pause" : "Play"}
         <span className={styles.srOnly}> {title}</span>

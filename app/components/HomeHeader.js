@@ -13,7 +13,7 @@ export default function HomeHeader() {
   const ref = useSquareToDot();
 
   return (
-    <header ref={ref} data-intro="pending" className="home-header">
+    <header ref={ref} id="top" data-intro="pending" className="home-header">
       <nav data-intro-fade className="home-nav">
         <a href="#top" className="home-nav-brand">
           <BrandMark introDot />

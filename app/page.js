@@ -8,8 +8,30 @@ import HomeHeader from "./components/HomeHeader";
 import SiteFooter from "./components/SiteFooter";
 import { Dot, SectionLabel, Tag } from "./components/ui";
 import { fadeUp } from "./components/motion";
+import { QontentRevampThumb } from "./components/thumbnails/QontentRevampThumb";
+import { DesignSystemThumb } from "./components/thumbnails/DesignSystemThumb";
+import { AiPageCreatorThumb } from "./components/thumbnails/AiPageCreatorThumb";
 
 const projects = [
+  {
+    title: "Qontent Revamp",
+    description: "Redesigning the editor behind qonto.com.",
+    tags: ["Product design", "SaaS", "Usability testing"],
+    image: "/case-studies/qontent/editor-default.webp",
+    thumb: "qontent-revamp",
+    href: "/works/qontent-revamp",
+    published: false,
+  },
+  {
+    title: "Qontent design system",
+    description:
+      "Qontent is Qonto’s in-house tool: CMS, CRM, DAM and more. I started to build its design system from scratch, starting with one page that will shape the rest",
+    tags: ["Product design", "Design system"],
+    image: "/case-studies/qontent-ds/placeholder.svg",
+    thumb: "qontent-design-system",
+    href: "/works/qontent-design-system",
+    published: false,
+  },
   {
     title: "Account Remuneration Simulator",
     category: "Fintech",
@@ -22,6 +44,7 @@ const projects = [
     category: "AI · CMS",
     year: "2026",
     image: "/ai-page-generator-thumb.svg",
+    thumb: "ai-page-creator",
     href: "/works/ai-page-generator",
   },
   {
@@ -170,17 +193,26 @@ function CustomCursor() {
 }
 
 function ProjectCard({ project, priority }) {
+  const tags = project.tags || (project.category ? [project.category] : []);
   const inner = (
     <article className="work-card">
       <div className="work-card-media">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          className="object-cover object-top"
-          sizes="(max-width: 768px) 100vw, 50vw"
-          priority={priority}
-        />
+        {project.thumb === "qontent-revamp" ? (
+          <QontentRevampThumb />
+        ) : project.thumb === "qontent-design-system" ? (
+          <DesignSystemThumb />
+        ) : project.thumb === "ai-page-creator" ? (
+          <AiPageCreatorThumb />
+        ) : (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover object-top"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            priority={priority}
+          />
+        )}
       </div>
       <div className="flex flex-col gap-5 p-6 md:p-8">
         <h3 className="work-card-title heading-m">
@@ -189,9 +221,14 @@ function ProjectCard({ project, priority }) {
           </span>
           {project.title}
         </h3>
+        {project.description ? (
+          <p className="body-m text-text-secondary">{project.description}</p>
+        ) : null}
         <div className="flex flex-wrap items-center gap-3">
-          <Tag>{project.category}</Tag>
-          <span className="label">{project.year}</span>
+          {tags.map((tag) => (
+            <Tag key={tag}>{tag}</Tag>
+          ))}
+          {project.year ? <span className="label">{project.year}</span> : null}
         </div>
       </div>
     </article>
@@ -229,9 +266,15 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-9">
-            {projects.map((project, i) => (
-              <ProjectCard key={project.title} project={project} priority={i === 0} />
-            ))}
+            {projects
+              .filter(
+                (project) =>
+                  project.published !== false ||
+                  process.env.NODE_ENV !== "production",
+              )
+              .map((project, i) => (
+                <ProjectCard key={project.title} project={project} priority={i === 0} />
+              ))}
           </div>
         </motion.div>
       </section>

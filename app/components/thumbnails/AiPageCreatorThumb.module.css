@@ -1,0 +1,239 @@
+.tablet,
+.camera,
+.screen,
+.block,
+.reviewLine,
+.reviewed,
+.marker {
+  position: absolute;
+}
+
+.tablet {
+  left: 157px;
+  top: 22px;
+  width: 222px;
+  height: 306px;
+  border: 1px solid #0a0a0a;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.camera {
+  left: 266.5px;
+  top: 27.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 1.5px;
+  background: #0a0a0a;
+}
+
+.screen {
+  left: 165px;
+  top: 36px;
+  width: 206px;
+  height: 278px;
+  border: 1px solid #deded8;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.block {
+  background: #efefeb;
+}
+
+.headline {
+  left: 179px;
+  top: 55.5px;
+  width: 100px;
+  height: 7px;
+  border-radius: 1px;
+  animation: headline 7.2s var(--ease-out) infinite;
+}
+
+.hero {
+  left: 179px;
+  top: 76px;
+  width: 178px;
+  height: 92px;
+  border-radius: 2px;
+  animation: hero 7.2s var(--ease-out) infinite;
+}
+
+.cardLeft,
+.cardRight {
+  top: 180px;
+  width: 85px;
+  height: 74px;
+  border-radius: 2px;
+  animation: cards 7.2s var(--ease-out) infinite;
+}
+
+.cardLeft {
+  left: 179px;
+}
+
+.cardRight {
+  left: 272px;
+}
+
+.lineOne,
+.lineTwo {
+  left: 179px;
+  height: 5px;
+  border-radius: 1px;
+  animation: lines 7.2s var(--ease-out) infinite;
+}
+
+.lineOne {
+  top: 271.5px;
+  width: 132px;
+}
+
+.lineTwo {
+  top: 285.5px;
+  width: 92px;
+}
+
+.reviewLine {
+  left: 409.25px;
+  top: 46px;
+  width: 1.5px;
+  height: 258px;
+  background: #deded8;
+}
+
+.reviewed {
+  left: 409.25px;
+  top: 46px;
+  width: 1.5px;
+  height: 0;
+  background: #0a0a0a;
+  animation: reviewed 7.2s linear infinite;
+}
+
+.marker {
+  left: 404.5px;
+  top: 40.5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: #ff4d1c;
+  animation: marker 7.2s linear infinite;
+}
+
+@keyframes marker {
+  0%,
+  12% {
+    top: 40.5px;
+  }
+  78%,
+  90% {
+    top: 298.5px;
+  }
+  100% {
+    top: 40.5px;
+  }
+}
+
+@keyframes reviewed {
+  0%,
+  12% {
+    height: 0;
+  }
+  78%,
+  90% {
+    height: 258px;
+  }
+  100% {
+    height: 0;
+  }
+}
+
+@keyframes headline {
+  0%,
+  18% {
+    background: #efefeb;
+  }
+  26%,
+  90% {
+    background: #0a0a0a;
+  }
+  100% {
+    background: #efefeb;
+  }
+}
+
+@keyframes hero {
+  0%,
+  26% {
+    background: #efefeb;
+  }
+  38%,
+  90% {
+    background: #0a0a0a;
+  }
+  100% {
+    background: #efefeb;
+  }
+}
+
+@keyframes cards {
+  0%,
+  48% {
+    background: #efefeb;
+  }
+  58%,
+  90% {
+    background: #deded8;
+  }
+  100% {
+    background: #efefeb;
+  }
+}
+
+@keyframes lines {
+  0%,
+  66% {
+    background: #efefeb;
+  }
+  76%,
+  90% {
+    background: #deded8;
+  }
+  100% {
+    background: #efefeb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline,
+  .hero,
+  .cardLeft,
+  .cardRight,
+  .lineOne,
+  .lineTwo,
+  .reviewed,
+  .marker {
+    animation: none;
+  }
+
+  .headline,
+  .hero {
+    background: #0a0a0a;
+  }
+
+  .cardLeft,
+  .cardRight,
+  .lineOne,
+  .lineTwo {
+    background: #deded8;
+  }
+
+  .reviewed {
+    height: 258px;
+  }
+
+  .marker {
+    top: 298.5px;
+  }
+}

@@ -9,7 +9,8 @@ import {
   CaseStudyIntro,
   CaseStudySection,
 } from "../../components/CaseStudyChrome";
-import { itemReveal, sectionStagger } from "../../components/motion";
+import { SectionLabel } from "../../components/ui";
+import { fadeUp, itemReveal, sectionStagger } from "../../components/motion";
 
 const deliverables = [
   "Website Design",
@@ -130,7 +131,7 @@ export default function SimulatorCaseStudy() {
         >
           <motion.div variants={itemReveal} className="w-full">
             <div className="mb-12 md:mb-16">
-              <SectionTitleReplacement />
+              <SectionLabel>(02) KEY UX DECISIONS</SectionLabel>
             </div>
           </motion.div>
           <div className="grid w-full grid-cols-1 gap-12 md:grid-cols-2 md:gap-x-14 md:gap-y-16">
@@ -151,7 +152,7 @@ export default function SimulatorCaseStudy() {
         </motion.div>
       </section>
 
-      <motion.section className="w-full overflow-hidden" {...{}}>
+      <motion.section className="w-full overflow-hidden" {...fadeUp}>
         <CaseImage
           src="/simulator/detail.png"
           alt="Account Remuneration Simulator — mobile phone mockup"
@@ -170,13 +171,5 @@ export default function SimulatorCaseStudy() {
 
       <CaseStudyFooterNav nextHref="/#works" />
     </CaseStudyFrame>
-  );
-}
-
-function SectionTitleReplacement() {
-  return (
-    <div className="section-label">
-      <span className="label">(02) KEY UX DECISIONS</span>
-    </div>
   );
 }

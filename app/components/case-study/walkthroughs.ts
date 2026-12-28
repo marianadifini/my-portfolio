@@ -2,6 +2,7 @@
 import type { WalkthroughStep } from "./Walkthrough";
 
 const img = (name: string) => `/case-studies/qontent/${name}.webp`;
+const png = (name: string) => `/case-studies/qontent/${name}.png`;
 const editor = "The new visual editor: page structure on the left, live page in the middle, settings on the right";
 
 export const editButton: WalkthroughStep[] = [
@@ -25,4 +26,11 @@ export const publish: WalkthroughStep[] = [
   { src: img("editor-default"), alt: editor, label: "Click “Review and publish”", focus: [1144, 25, 124, 37], cursor: [1216, 44], dwell: 1.2 },
   { src: img("review-both-devices"), alt: "The page on desktop and mobile, side by side, with a Send for review button", label: "Check desktop and mobile side by side", focus: [1147, 697, 105, 37], cursor: [1207, 717], dwell: 1.6 },
   { src: img("review-sent"), alt: "A message confirms the page was sent for review and says when to expect an answer", label: "Send for review: a reviewer gets back to you", focus: [746, 494, 102, 37], cursor: [805, 514], dwell: 2.4 },
+];
+
+export const reviewTogether: WalkthroughStep[] = [
+  { src: png("review-inbox"), alt: "The editor with an Inbox badge in the left navigation", label: "Get a badge in the nav", focus: [8, 52, 82, 36], cursor: [78, 80], dwell: 2.2 },
+  { src: png("review-reply"), alt: "A comment thread open on the page, with a reply field", label: "Reply on the section", focus: [985, 264, 278, 60], cursor: [1234, 296], dwell: 2.2 },
+  { src: png("review-resolve"), alt: "The comment thread with a Resolve action", label: "Reviewer resolves it", focus: [983, 376, 66, 36], cursor: [1022, 392], dwell: 2.2 },
+  { src: png("review-approve"), alt: "The page on desktop and mobile, with an Approve page button", label: "Then approves the page", focus: [1147, 697, 105, 37], cursor: [1207, 717], dwell: 2.4 },
 ];
